@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily Income</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#087c16,#003b0b 55%,#001807);color:white;font-family:Arial,sans-serif}header{text-align:center;padding:24px 12px}.brand{font-size:clamp(42px,10vw,70px);font-weight:1000;text-shadow:3px 4px #111}.brand span{display:block;color:#ffd400}.tag{display:inline-block;background:linear-gradient(#fff04a,#ffbd00);color:#171700;border-radius:30px;padding:10px 24px;font-weight:900}.wrap{max-width:900px;margin:auto;padding:12px 15px 35px}.box{background:linear-gradient(145deg,#004313,#001908);border:3px solid #9cff00;border-radius:24px;padding:17px;margin:14px 0;box-shadow:0 0 14px #9cff00aa}h2{text-align:center;color:#ffd400}input{width:100%;padding:13px;margin:7px 0;border:2px solid #9cff00;border-radius:10px;font-size:16px}button{border:0;border-radius:13px;padding:13px;background:linear-gradient(#fff04a,#ffbd00);color:#172000;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}.full{width:100%}.green{background:linear-gradient(#9cff00,#36b900)}.red{background:#d52b16;color:white}.hidden{display:none!important}.center{text-align:center}.balance{font-size:40px;color:#ffd400;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{border:3px solid #9cff00;border-radius:25px;background:linear-gradient(145deg,#07521b,#001e09);padding:15px 8px;text-align:center;min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 12px #9cff00aa}.icon{font-size:45px}.tile strong{font-size:18px;line-height:1.2}.tile button{width:95%;font-size:14px}.muted{font-size:12px;color:#d1e8d1;text-align:center}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}.tile{min-height:185px}}
+.quick-actions{display:flex;justify-content:center;gap:24px;align-items:center;margin:12px auto 20px}
+.round-action{width:124px;height:124px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:4px solid #d9ff00;color:#fff;text-shadow:1px 2px #173500;box-shadow:0 0 18px #aaff00aa,inset 0 0 12px #fff8;font-size:14px}
+.round-action span{font-size:38px;line-height:1}.ad-round{background:radial-gradient(circle at 35% 25%,#ff775e,#df1600 70%);box-shadow:0 0 18px #ff5a22aa}.withdraw-round{background:radial-gradient(circle at 35% 25%,#ffe95b,#b77a00 72%)}
+.shayari p{font-size:18px;line-height:1.8;color:#fff4b0;font-weight:bold}
+@media(max-width:360px){.round-action{width:108px;height:108px}}
+</style></head><body><header><div class="brand">Daily <span>Income</span></div><div class="tag">— Think • Earn • Grow —</div></header>
+<main class="wrap">
+<section class="quick-actions">
+ <button class="round-action ad-round" onclick="quickAction('ad')"><span>▶</span><b>WATCH<br>AD</b></button>
+ <button class="round-action withdraw-round" onclick="quickAction('withdraw')"><span>₹</span><b>WITHDRAW</b></button>
+</section>
+<section class="box" id="register"><h2>🪙 नया अकाउंट बनाएँ</h2><input id="rn" placeholder="अपना नाम"><input id="ra" type="number" placeholder="अपनी उम्र"><button class="full" onclick="reg()">Register करें</button></section>
+
+<section id="dash" class="hidden"><div class="box center"><div class="top"><span id="hello">नमस्ते</span><button class="red" onclick="out()">Logout</button></div><p>आपका Coin Balance</p><div class="balance" id="bal">0 🪙</div><p id="rs">मूल्य ₹0.00</p><b>4 Coins = ₹1</b></div>
+<div class="grid">
+<div class="tile"><div class="icon">▶️</div><strong>Watch Ads<br>& Earn</strong><button onclick="alert('असली विज्ञापन नेटवर्क जुड़ने पर यह सुविधा चालू होगी।')">Open</button></div>
+<div class="tile"><div class="icon">📋</div><strong>Complete<br>Tasks</strong><button onclick="alert('Tasks अगले चरण में जोड़े जाएँगे।')">Open</button></div>
+<div class="tile"><div class="icon">👥</div><strong>Refer &<br>Earn</strong><button onclick="alert('Referral सिस्टम अगले चरण में जुड़ेगा।')">Open</button></div>
+<div class="tile"><div class="icon">🎮</div><strong>Play Games<br>& Win</strong><button onclick="alert('Games अगले चरण में जोड़े जाएँगे।')">Open</button></div>
+<div class="tile"><div class="icon">👛</div><strong>Rewards &<br>Wallet</strong><button onclick="wallet()">Open</button></div>
+<div class="tile"><div class="icon">🏦</div><strong>Withdraw<br>Money</strong><button onclick="wd()">Open</button></div></div>
+<div class="box center"><h2>🎁 Daily Login Reward</h2><p>रोज़ Login करने पर 2 Coins</p><button class="full green" id="daily" onclick="reward()">2 Coins प्राप्त करें</button></div>
+<div class="box center hidden" id="wallet"><h2>Rewards & Wallet</h2><p id="walletText"></p><button class="full" onclick="hidePanels()">बंद करें</button></div>
+<div class="box center hidden" id="withdraw"><h2>Withdraw Money</h2><p>न्यूनतम 500 Coins = ₹125</p><input id="upi" placeholder="अपना UPI ID"><button class="full" onclick="requestWd()">Withdraw Request</button><p class="muted">असली भुगतान अभी सक्रिय नहीं है।</p><button class="full green" onclick="hidePanels()">बंद करें</button></div>
+</section>
+<section class="box center shayari"><h2>💰 पैसे पर शायरी</h2>
+<p>तुम पैसे कमाओ,<br>रिश्ते लोग खुद बनाएँगे।</p>
+</section>
+<p class="muted">जानकारी: Coins अभी इसी ब्राउज़र में सेव होते हैं। असली विज्ञापन और भुगतान के लिए सुरक्षित सर्वर व पेमेंट सिस्टम जोड़ना होगा।</p></main>
+<script>
+let me=null;const $=id=>document.getElementById(id);function users(){return JSON.parse(localStorage.getItem('diUsers')||'{}')}function save(u){localStorage.setItem('diUsers',JSON.stringify(u))}
+function reg(){let n=$('rn').value.trim(),a=+$('ra').value;if(!n||!a)return alert('नाम और उम्र भरें');if(a<18)return alert('उम्र कम से कम 18 वर्ष होनी चाहिए');let u=users();if(u[n])return alert('यह नाम पहले से मौजूद है');u[n]={age:a,coins:0,last:''};save(u);me=n;localStorage.setItem('diCurrent',n);alert('रजिस्ट्रेशन सफल! Daily Income में आपका स्वागत है।');openDash()}
+function openDash(){let u=users()[me];if(!u)return;$('register').classList.add('hidden');$('dash').classList.remove('hidden');$('hello').textContent='नमस्ते, '+me;$('bal').textContent=u.coins+' 🪙';$('rs').textContent='मूल्य ₹'+(u.coins/4).toFixed(2);$('walletText').textContent=u.coins+' Coins = ₹'+(u.coins/4).toFixed(2);let done=u.last===new Date().toDateString();$('daily').disabled=done;$('daily').textContent=done?'आज का Reward मिल चुका है':'2 Coins प्राप्त करें'}
+function reward(){let u=users(),x=u[me],t=new Date().toDateString();if(x.last===t)return alert('आज का Reward मिल चुका है');x.coins+=2;x.last=t;save(u);openDash();alert('2 Coins मिल गए!')}
+function quickAction(which){
+ if(!me){alert('पहले रजिस्ट्रेशन करें।');return}
+ if(which==='ad'){alert('असली विज्ञापन नेटवर्क जुड़ने के बाद विज्ञापन यहाँ दिखेगा।');}
+ else{wd();}
+}
+function wallet(){hidePanels();$('wallet').classList.remove('hidden');$('wallet').scrollIntoView({behavior:'smooth'})}function wd(){hidePanels();$('withdraw').classList.remove('hidden');$('withdraw').scrollIntoView({behavior:'smooth'})}function hidePanels(){$('wallet').classList.add('hidden');$('withdraw').classList.add('hidden')}
+function requestWd(){let x=users()[me];if(x.coins<500)return alert('कम से कम 500 Coins चाहिए');if(!$('upi').value.trim())return alert('UPI ID लिखें');alert('यह केवल अनुरोध का नमूना है। असली भुगतान सक्रिय नहीं है।')}
+function out(){me=null;localStorage.removeItem('diCurrent');$('dash').classList.add('hidden');$('register').classList.remove('hidden')}let old=localStorage.getItem('diCurrent');if(old&&users()[old]){me=old;openDash()}
+</script></body></html>
